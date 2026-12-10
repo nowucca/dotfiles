@@ -195,5 +195,8 @@ brew install --cask powershell
 
 #Security
 brew install dependency-check
+
+#LLM
+brew install llm
 # Remove outdated versions from the cellar.
 brew cleanup

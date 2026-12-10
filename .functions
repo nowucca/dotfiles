@@ -206,3 +206,35 @@ function ssh_screen() {
 
 function uriencode { jq -nr --arg v "$1" '$v|@uri'; }
 
+
+ function activate_venv() {
+       if [ ! -d .venv ]; then
+           python3 -m venv .venv
+       fi
+       # Activate the virtual environment in the current shell
+       source .venv/bin/activate
+       if [ -r requirements.txt ]; then
+           pip3 install -r requirements.txt
+       fi
+       # Optionally, you can print the Python path:
+       which python
+			 echo .venv activated!
+}
+
+function recreate_venv() {
+  rm -rf .venv
+  python3 -m venv .venv
+  if [ -f .venv/bin/activate ]; then
+    source .venv/bin/activate
+    echo "Activated virtual environment."
+    if [ -f requirements.txt ]; then
+      echo "Installing requirements..."
+      pip install -r requirements.txt
+    else
+      echo "No requirements.txt found, skipping package install."
+    fi
+  else
+    echo "Failed to create .venv"
+  fi
+}
+

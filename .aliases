@@ -109,7 +109,7 @@ alias hidedesktop="defaults write com.apple.finder CreateDesktop -bool false && 
 alias showdesktop="defaults write com.apple.finder CreateDesktop -bool true && killall Finder"
 
 # URL-encode strings
-alias urlencode='python -c "import sys, urllib as ul; print ul.quote_plus(sys.argv[1]);"'
+alias urlencode='python3 -c "import urllib.parse as ul, sys; print(ul.quote_plus(sys.argv[1]));"'
 
 # Merge PDF files, preserving hyperlinks
 # Usage: `mergepdf input{1,2,3}.pdf`
@@ -283,3 +283,4 @@ alias path='echo -e ${PATH//:/\\n}'
 
 # Jekyll
 alias jekyll='bundle exec jekyll serve'
+
