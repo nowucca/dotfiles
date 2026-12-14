@@ -26,6 +26,15 @@ Alternatively, to update while avoiding the confirmation prompt:
 set -- -f; source bootstrap.sh
 ```
 
+### Claude Code skills
+
+`bootstrap.sh` also runs `installers/claude-skills.sh`, which (re-runnably):
+
+- adds the [Constellize marketplace](https://github.com/constellize/constellize-plugins-official) and installs all 7 plugins (78 skills, 14 agents) at user scope, and
+- clones the private `nowucca/skills` repo to `~/init/nowucca-skills` and symlinks each skill into `~/.claude/skills/`.
+
+Run it on its own with `bash installers/claude-skills.sh`. It needs the `claude` CLI on the PATH and GitHub auth for the private repo (`gh auth login`, or `NOWUCCA_SKILLS_URL=git@github.com:nowucca/skills.git`). Pin the Constellize 1.x line with `CONSTELLIZE_MARKETPLACE=constellize/constellize-plugins-official#v1`; skip either half with `SKIP_CONSTELLIZE=1` or `SKIP_NOWUCCA_SKILLS=1`.
+
 ### Git-free install
 
 To install these dotfiles without Git:

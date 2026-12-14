@@ -19,6 +19,7 @@ function doIt() {
 		-avhq --no-perms . ~;
         ensureGitRepo https://github.com/altercation/solarized.git solarized
         ensureGitRepo https://github.com/rupa/z.git z
+	bash ./installers/claude-skills.sh || echo "claude-skills installer failed; re-run installers/claude-skills.sh";
 	source ~/.bash_profile;
 }
 if [ "$1" == "--force" -o "$1" == "-f" ]; then
